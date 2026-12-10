@@ -74,6 +74,8 @@ def gate_problems(text):
         problems.append("entry must not contain double spaces")
     if any(ord(ch) < 32 or ord(ch) == 127 for ch in text):
         problems.append("entry contains control characters")
+    if any(ch in text for ch in ("﻿", "​", "‌", "‍")):
+        problems.append("entry contains BOM or zero-width characters")
     return problems
 
 
